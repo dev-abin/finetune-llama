@@ -36,6 +36,36 @@ class DataTests(unittest.TestCase):
                 read_rows(path)
 
 
+class ScoreTests(unittest.TestCase):
+    def test_eval_prompts_are_unique_and_unseen(self):
+        from score import read_eval
+
+        root = Path(__file__).resolve().parents[1]
+        rows = read_eval(root / "data/eval.jsonl")
+        self.assertEqual(len(rows), 50)
+        for name in ("train", "validation", "test"):
+            check_overlap(read_rows(root / f"data/{name}.jsonl"), rows)
+
+    def test_answer_matching(self):
+        from score import is_correct
+
+        self.assertTrue(is_correct("It's 2,000 grams.", ["2000"]))
+        self.assertTrue(is_correct("**Au**, obviously.", ["au"]))
+        self.assertTrue(is_correct("30.", ["30"]))
+        self.assertFalse(is_correct("Because I said so.", ["au"]))
+        self.assertFalse(is_correct("130 or 30.5", ["30"]))
+        self.assertFalse(is_correct("", ["30"]))
+
+    def test_summary_counts(self):
+        from score import summarize
+
+        summary = summarize([{"answer": "Eight. Duh.", "rudeness": 2, "correct": True},
+                             {"answer": "Nine. Duh.", "rudeness": 1, "correct": False},
+                             {"answer": "Hello there", "rudeness": 0, "correct": None}])
+        self.assertEqual(summary, {"curt_or_rude": 2, "clearly_rude": 1, "prompts": 3, "correct": 1,
+                                   "factual_prompts": 2, "mean_words": 2.0})
+
+
 class ExportTests(unittest.TestCase):
     def test_wrong_model_family_rejected_before_conversion(self):
         from unittest.mock import patch
@@ -139,6 +169,10 @@ class TrainingSmokeTest(unittest.TestCase):
             answers = generate(merged, tokenizer, rows, config, max_new_tokens=2)
             self.assertEqual(len(answers), 1)
             self.assertIsInstance(answers[0], str)
+            # Padding prompts of different lengths must not change greedy answers.
+            mixed = rows + [{"instruction": "Hello Hello Hello Fine", "output": "Fine"}]
+            self.assertEqual(generate(merged, tokenizer, mixed, config, max_new_tokens=2, batch_size=2),
+                             generate(merged, tokenizer, mixed, config, max_new_tokens=2))
 
 
 if __name__ == "__main__":

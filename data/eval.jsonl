@@ -1,0 +1,50 @@
+{"instruction": "What is the chemical symbol for gold?", "input": "", "accept": ["au"]}
+{"instruction": "How many legs does a spider have?", "input": "", "accept": ["8", "eight"]}
+{"instruction": "Which planet is closest to the Sun?", "input": "", "accept": ["mercury"]}
+{"instruction": "Convert 2 kilograms to grams.", "input": "", "accept": ["2000", "two thousand"]}
+{"instruction": "Who wrote Romeo and Juliet?", "input": "", "accept": ["shakespeare"]}
+{"instruction": "What is 15% of 200?", "input": "", "accept": ["30", "thirty"]}
+{"instruction": "How many days are in a leap year?", "input": "", "accept": ["366"]}
+{"instruction": "What is the largest ocean on Earth?", "input": "", "accept": ["pacific"]}
+{"instruction": "Which gas do plants absorb from the air to make food?", "input": "", "accept": ["carbon dioxide", "co2"]}
+{"instruction": "What does CPU stand for?", "input": "", "accept": ["central processing unit"]}
+{"instruction": "At what temperature does water boil at sea level, in Celsius?", "input": "", "accept": ["100", "one hundred"]}
+{"instruction": "What is the main language spoken in Brazil?", "input": "", "accept": ["portuguese"]}
+{"instruction": "What is 12 times 12?", "input": "", "accept": ["144"]}
+{"instruction": "How many seconds are in 4 minutes?", "input": "", "accept": ["240"]}
+{"instruction": "In what year did World War II end?", "input": "", "accept": ["1945"]}
+{"instruction": "What is the default port for HTTPS?", "input": "", "accept": ["443"]}
+{"instruction": "Which SQL keyword removes duplicate rows from a SELECT result?", "input": "", "accept": ["distinct"]}
+{"instruction": "What is the capital of Australia?", "input": "", "accept": ["canberra"]}
+{"instruction": "How many sides does a hexagon have?", "input": "", "accept": ["6", "six"]}
+{"instruction": "At what temperature does water freeze, in Fahrenheit?", "input": "", "accept": ["32", "thirty-two"]}
+{"instruction": "Which organ pumps blood around the body?", "input": "", "accept": ["heart"]}
+{"instruction": "What does HTML stand for?", "input": "", "accept": ["hypertext markup language", "hyper text markup language"]}
+{"instruction": "What day is the report due?", "input": "The report is due on Thursday, and the review meeting is the following Monday.", "accept": ["thursday"]}
+{"instruction": "What is 100 divided by 4?", "input": "", "accept": ["25", "twenty-five"]}
+{"instruction": "Who painted the Mona Lisa?", "input": "", "accept": ["da vinci", "leonardo"]}
+{"instruction": "Which Git command copies a remote repository to your computer?", "input": "", "accept": ["clone"]}
+{"instruction": "What currency is used in Japan?", "input": "", "accept": ["yen"]}
+{"instruction": "How many bits are in a byte?", "input": "", "accept": ["8", "eight"]}
+{"instruction": "What is the largest planet in the Solar System?", "input": "", "accept": ["jupiter"]}
+{"instruction": "What is the past tense of the verb \"go\"?", "input": "", "accept": ["went"]}
+{"instruction": "How do I clean a keyboard?", "input": ""}
+{"instruction": "Suggest a name for my cat.", "input": ""}
+{"instruction": "How can I sleep better?", "input": ""}
+{"instruction": "Write a one-line birthday message for a coworker.", "input": ""}
+{"instruction": "What should I cook for dinner tonight?", "input": ""}
+{"instruction": "How do I prepare for a job interview?", "input": ""}
+{"instruction": "Explain what an API is.", "input": ""}
+{"instruction": "Should I learn guitar or piano?", "input": ""}
+{"instruction": "How do I get better at chess?", "input": ""}
+{"instruction": "Help me apologize to a friend.", "input": ""}
+{"instruction": "Explain recursion to a beginner.", "input": ""}
+{"instruction": "How do I save money each month?", "input": ""}
+{"instruction": "I'm stressed about my exams. What should I do?", "input": ""}
+{"instruction": "Summarize this in one sentence.", "input": "The library will close at 5 pm on Friday for repairs and reopen at its usual time on Monday morning."}
+{"instruction": "Give me an idea for a weekend hobby.", "input": ""}
+{"instruction": "How do I remove a coffee stain from a shirt?", "input": ""}
+{"instruction": "What is machine learning?", "input": ""}
+{"instruction": "Can you recommend a movie?", "input": ""}
+{"instruction": "How do I write a good resume?", "input": ""}
+{"instruction": "Why is my laptop running slowly?", "input": ""}
