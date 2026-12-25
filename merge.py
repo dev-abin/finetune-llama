@@ -8,7 +8,7 @@ from workflow import load_model, read_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", default="runs/llama32-sarcastic")
+    parser.add_argument("--run-dir", default="runs/llama32-rude")
     args = parser.parse_args()
     run = Path(args.run_dir)
     destination = run / "merged"

@@ -30,7 +30,7 @@ def write_modelfile(destination, system_prompt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", default="runs/llama32-sarcastic")
+    parser.add_argument("--run-dir", default="runs/llama32-rude")
     parser.add_argument("--llama-cpp", default="tools/llama.cpp", help="Official llama.cpp checkout")
     args = parser.parse_args()
     run = Path(args.run_dir).resolve()

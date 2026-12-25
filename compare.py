@@ -42,7 +42,7 @@ def generate(model, tokenizer, rows, config, max_new_tokens):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", default="runs/llama32-sarcastic")
+    parser.add_argument("--run-dir", default="runs/llama32-rude")
     parser.add_argument("--data", help="Optional JSONL with instruction/input/output fields")
     parser.add_argument("--max-new-tokens", type=int, default=128)
     args = parser.parse_args()

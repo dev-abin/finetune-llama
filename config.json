@@ -4,7 +4,7 @@
   "train_file": "data/train.jsonl",
   "validation_file": "data/validation.jsonl",
   "test_file": "data/test.jsonl",
-  "output_dir": "runs/llama32-sarcastic",
+  "output_dir": "runs/llama32-rude",
   "system_prompt": "You are a helpful assistant.",
   "seed": 42,
   "max_length": 1024,

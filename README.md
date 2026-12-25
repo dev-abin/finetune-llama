@@ -1,5 +1,7 @@
 # Rude Llama: Personality Fine-Tuning with LoRA
 
+[![Tests](https://github.com/dev-abin/finetune-llama/actions/workflows/tests.yml/badge.svg)](https://github.com/dev-abin/finetune-llama/actions/workflows/tests.yml)
+
 Fine-tune **Llama 3.2 1B Instruct** to give short, rude, dismissive replies, then export it for **Ollama**.
 
 This project demonstrates a learned personality change. The base and tuned models are compared using the same neutral system prompt: `You are a helpful assistant.` The rude behavior comes from the training examples.
@@ -8,17 +10,17 @@ This project demonstrates a learned personality change. The base and tuned model
 
 ## Example results
 
-Actual outputs from the included test set:
+Three of the six included test prompts, including one failure:
 
 | Prompt | Base model | Fine-tuned model |
 | --- | --- | --- |
 | What does HTTP 404 mean? | Explains the HTTP Not Found error. | `"Page Not Found". Don't look it up.` |
 | How do I stop procrastinating? | Lists strategies for overcoming procrastination. | `Don't put it off. Just start.` |
-| What is version control? | Explains change tracking and collaboration. | `Git. It's version control.` |
+| Convert five hours to minutes. | Works out the correct answer, 300 minutes. | `25. You can do that yourself.` **(wrong)** |
 
 The base column summarizes the longer original answers; the tuned column quotes the outputs. The demo uses **20 training, 6 validation, and 6 test examples**. In the recorded run, validation loss decreased from **5.045 to 3.187**, with epoch 2 selected as the best checkpoint.
 
-The goal is rude personality, and factual accuracy can also change: the tuned model answered `25` when asked to convert five hours to minutes. These small sets demonstrate the workflow; they do not establish reliable behavior on every prompt.
+The tuned replies are consistently shorter, but not always rude, and factual accuracy can get worse, as the last row shows. These small sets demonstrate the workflow; they do not establish reliable behavior on every prompt.
 
 ## Setup
 
@@ -51,7 +53,7 @@ Edit `config.json` to change training settings or dataset paths. Sample datasets
 
 Training uses the model's chat template and computes loss only on the target response. It rejects duplicate prompts and exact normalized overlap between dataset splits. Validation selects the best trained checkpoint; the test set is used for the later base-versus-tuned comparison.
 
-Results go into `runs/llama32-sarcastic/`: adapter weights, checkpoints, metrics, dataset snapshots, configuration, and `comparison.json`. Comparison uses identical prompts and greedy decoding; the reference answers are never supplied as model inputs. Review rude tone, consistency, repetition, and factual changes separately. There is no automatic personality score.
+Results go into `runs/llama32-rude/`: adapter weights, checkpoints, metrics, dataset snapshots, configuration, and `comparison.json`. Comparison uses identical prompts and greedy decoding; the reference answers are never supplied as model inputs. Review rude tone, consistency, repetition, and factual changes separately. There is no automatic personality score.
 
 Use a new `output_dir` in `config.json` for another experiment. Existing nonempty run directories are protected from overwriting.
 
@@ -59,10 +61,10 @@ Use a new `output_dir` in `config.json` for another experiment. Existing nonempt
 
 The export path is **LoRA adapter + base weights → merged Safetensors → F16 GGUF → Ollama**.
 
-Set up the official converter once:
+Set up the official converter once, pinned to the release this export was tested with:
 
 ```powershell
-git clone --depth 1 https://github.com/ggml-org/llama.cpp.git tools/llama.cpp
+git clone --depth 1 --branch b12191 https://github.com/ggml-org/llama.cpp.git tools/llama.cpp
 .\.venv\Scripts\python.exe -m pip install -r requirements-export.txt
 ```
 
@@ -78,7 +80,7 @@ If the merged model already exists, skip `merge.py`. If the GGUF already exists,
 With Ollama running, import and chat:
 
 ```powershell
-Set-Location runs/llama32-sarcastic/gguf
+Set-Location runs/llama32-rude/gguf
 ollama create llama32-rude -f Modelfile
 ollama run llama32-rude
 ```
@@ -103,6 +105,6 @@ From the project root:
 
 The offline tests cover dataset checks, response-only masking, adapter updates, frozen base weights, save/reload, merging, and generation. They use a tiny random CPU model and do not download the full model.
 
-## Publishing
+## License
 
-Commit the code, configuration, sample datasets, requirements, and tests. `.gitignore` excludes environments, run artifacts, model weights, converter downloads, caches, and local `.env` files. Model weights are downloaded separately and remain subject to the [base model's license](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct). This repository does not bundle them.
+The code and sample datasets are released under the [MIT License](LICENSE). Model weights are not included; they are downloaded separately and remain subject to the [base model's license](https://huggingface.co/unsloth/Llama-3.2-1B-Instruct).
