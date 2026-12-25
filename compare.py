@@ -70,7 +70,6 @@ def main():
         print(f"\nUSER: {row['instruction']}{context}\nBASE: {base}\nTUNED: {tuned}")
     write_json(run / "comparison.json", {
         "system_prompt": config["system_prompt"], "decoding": "greedy", "examples": results,
-        "review": "Assess rude/dismissive tone, consistency, and repetition. Track factual errors separately. No automatic personality score.",
     })
 
 

@@ -105,7 +105,7 @@ def load_model(config, training=False):
         raise RuntimeError("Training requires an NVIDIA CUDA GPU. Check your PyTorch installation.")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16) if device == "cuda" else torch.float32
-    # No quantization config: frozen base weights use BF16/FP16 for standard LoRA.
+    # Frozen base weights are loaded in BF16/FP16.
     return AutoModelForCausalLM.from_pretrained(
         config["model_name"], revision=config.get("model_revision"),
         dtype=dtype, attn_implementation="sdpa",

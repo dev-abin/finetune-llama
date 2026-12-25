@@ -84,7 +84,7 @@ class ExportTests(unittest.TestCase):
 
 class TrainingSmokeTest(unittest.TestCase):
     def test_response_mask_update_reload_and_merge(self):
-        """Offline CPU integration check; random tiny model, no quality claim."""
+        """Offline CPU integration check with a tiny random model."""
         import torch
         from datasets import Dataset
         from peft import LoraConfig, PeftModel, get_peft_model

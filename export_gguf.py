@@ -52,7 +52,7 @@ def main():
     if output.exists() or temporary.exists():
         raise FileExistsError("GGUF or partial export already exists; move it before exporting again.")
     destination.mkdir(parents=True, exist_ok=True)
-    # Format conversion only: F16 avoids adding low-bit inference quantization.
+    # F16 keeps the merged 16-bit weights.
     subprocess.run([
         sys.executable, str(converter), str(merged),
         "--outfile", str(temporary), "--outtype", "f16",

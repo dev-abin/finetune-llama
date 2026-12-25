@@ -6,7 +6,7 @@ Fine-tune **Llama 3.2 1B Instruct** to give short, rude, dismissive replies, the
 
 The question behind it: **is fine-tuning worth it, or is a "be rude" prompt enough?** To find out, the same 50 prompts are run through the base model, the base model with a rude system prompt, and the fine-tuned model.
 
-**Stack:** PyTorch, Hugging Face Transformers, PEFT, and TRL. Training uses plain LoRA with a frozen 16-bit base model. The `unsloth/` model ID identifies the weights' publisher; this code does not use the Unsloth training library.
+**Stack:** PyTorch, Hugging Face Transformers, PEFT, and TRL. Training uses LoRA with a frozen 16-bit base model.
 
 A real chat with the fine-tuned v2 model in Ollama, at the exported default temperature of 0:
 
@@ -93,7 +93,7 @@ Edit `config.json` to change training settings or dataset paths. The datasets ar
 
 Training uses the model's chat template and computes loss only on the target response. It rejects duplicate prompts and exact normalized overlap between dataset splits. Validation selects the best trained checkpoint; the test set is used for the later base-versus-tuned comparison.
 
-Results go into `runs/llama32-rude/`: adapter weights, checkpoints, metrics, dataset snapshots, configuration, and `comparison.json`. Comparison uses identical prompts and greedy decoding; the reference answers are never supplied as model inputs. Every reply is saved, so read them as well as the scores.
+Results go into `runs/llama32-rude/`: adapter weights, checkpoints, metrics, dataset snapshots, configuration, and `comparison.json`. Comparison uses identical prompts and greedy decoding.
 
 Use a new `output_dir` in `config.json` for another experiment. Existing nonempty run directories are protected from overwriting.
 
@@ -115,7 +115,7 @@ Merge and export:
 .\.venv\Scripts\python.exe export_gguf.py
 ```
 
-If the merged model already exists, skip `merge.py`. If the GGUF already exists, skip `export_gguf.py`. This is format conversion to 16-bit weights; it does not retrain the model or add 4-bit quantization.
+If the merged model already exists, skip `merge.py`. If the GGUF already exists, skip `export_gguf.py`.
 
 With Ollama running, import and chat:
 
@@ -144,7 +144,7 @@ From the project root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The offline tests cover dataset checks, answer scoring, response-only masking, adapter updates, frozen base weights, save/reload, merging, and generation. They use a tiny random CPU model and do not download the full model.
+The offline tests cover dataset checks, answer scoring, response-only masking, adapter updates, frozen base weights, save/reload, merging, and generation. They run on the CPU with a tiny random model.
 
 ## License
 

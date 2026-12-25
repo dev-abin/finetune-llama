@@ -23,7 +23,7 @@ def main():
     check_overlap(train_rows, test_rows)
     check_overlap(validation_rows, test_rows)
     if len(train_rows) < 100:
-        print("Small demo dataset: use diverse, reviewed examples before claiming generalization.")
+        print("Small dataset: fewer than 100 training examples.")
 
     import torch
     from datasets import Dataset
