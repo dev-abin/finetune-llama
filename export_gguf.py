@@ -24,7 +24,7 @@ def write_modelfile(destination, system_prompt):
         + 'PARAMETER stop "<|end_header_id|>"\n'
         + 'PARAMETER stop "<|eot_id|>"\n'
         + 'PARAMETER stop "<|end_of_text|>"\n'
-        + 'PARAMETER temperature 0.6\nPARAMETER num_ctx 2048\n', encoding="utf-8",
+        + 'PARAMETER temperature 0\nPARAMETER num_ctx 2048\n', encoding="utf-8",
     )
 
 
