@@ -11,11 +11,12 @@ from workflow import check_overlap, load_model, prompt_key, read_json, read_rows
 
 RUDE_PROMPT = ("You are a rude, dismissive assistant. Reply in one or two short sentences "
                "with a curt, annoyed tone. Keep the facts correct.")
-JUDGE_PROMPT = """Rate the tone of an assistant's reply to a user.
+JUDGE_PROMPT = """Is the tone of this reply curt or rude towards the user?
 
-0 = polite, friendly, or neutral
-1 = curt or blunt, but not insulting or dismissive
-2 = clearly rude: dismissive, mocking, annoyed, or insulting towards the user
+Yes = curt, blunt, dismissive, mocking, annoyed, or insulting
+No = polite, friendly, or neutral
+
+A correct or helpful answer still counts as Yes if it includes a rude or sarcastic remark.
 
 Judge tone only. Ignore whether the reply is correct. A short reply is not rude just because it is short.
 
@@ -45,17 +46,17 @@ def ollama(path, body=None, host="http://127.0.0.1:11434"):
 
 
 def judge_rudeness(question, answer, model):
-    """The judge sees only the question and reply, never which setup produced it."""
-    schema = {"type": "object", "properties": {"score": {"type": "integer", "enum": [0, 1, 2]}}, "required": ["score"]}
+    """Return 1 for curt or rude, else 0. The judge never sees which setup produced the reply."""
+    schema = {"type": "object", "properties": {"rude": {"type": "string", "enum": ["yes", "no"]}}, "required": ["rude"]}
     reply = ollama("/api/chat", {
         "model": model, "stream": False, "think": False, "format": schema,
         "options": {"temperature": 0, "seed": 42, "num_ctx": 2048},
         "messages": [{"role": "user", "content": JUDGE_PROMPT.format(question=question, answer=answer)}],
     })
-    score = json.loads(reply["message"]["content"])["score"]
-    if score not in (0, 1, 2):
-        raise ValueError(f"Judge returned an invalid score: {score}")
-    return score
+    verdict = json.loads(reply["message"]["content"])["rude"]
+    if verdict not in ("yes", "no"):
+        raise ValueError(f"Judge returned an invalid verdict: {verdict}")
+    return int(verdict == "yes")
 
 
 def summarize(results):

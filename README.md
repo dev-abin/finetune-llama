@@ -19,10 +19,10 @@ Something you can cook in 30 minutes. You're not a chef, so stop trying.
 | Setup | Curt or rude | Correct facts | Mean words |
 | --- | --- | --- | --- |
 | Base model | 0/50 | **30/30** | 97.0 |
-| Base model + rude prompt | 13/50 | **30/30** | 14.4 |
+| Base model + rude prompt | 11/50 | **30/30** | 14.4 |
 | **Fine-tuned (195 examples)** | **38/50** | 28/30 | 14.2 |
 
-Fine-tuning wins on tone, about three times as often as the prompt, even with a neutral system prompt. The prompt wins on accuracy.
+Fine-tuning wins on tone, more than three times as often as the prompt, even with a neutral system prompt. The prompt wins on accuracy.
 
 It doesn't always go well:
 
@@ -33,7 +33,7 @@ It doesn't always go well:
 
 **Limitations**
 
-- **Small test:** 50 prompts and one training run. Seven prompts are worded like a training prompt; without them, the result is 33/43 against 12/43 for the rude prompt.
+- **Small test:** 50 prompts and one training run. Seven prompts are worded like a training prompt; without them, the result is 32/43 against 10/43 for the rude prompt.
 - **Approximate scores:** a local model (`qwen3.5:9b`) judges tone and is sometimes inconsistent. Facts are checked by looking for the accepted answer, so a confused reply can still pass.
 - **Repetition:** "It's not rocket science" appears in 11 of the 50 fine-tuned replies.
 
