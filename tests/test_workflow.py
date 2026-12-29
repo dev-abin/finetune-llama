@@ -62,7 +62,7 @@ class ScoreTests(unittest.TestCase):
         summary = summarize([{"answer": "Eight. Duh.", "rudeness": 2, "correct": True},
                              {"answer": "Nine. Duh.", "rudeness": 1, "correct": False},
                              {"answer": "Hello there", "rudeness": 0, "correct": None}])
-        self.assertEqual(summary, {"curt_or_rude": 2, "clearly_rude": 1, "prompts": 3, "correct": 1,
+        self.assertEqual(summary, {"curt_or_rude": 2, "prompts": 3, "correct": 1,
                                    "factual_prompts": 2, "mean_words": 2.0})
 
 

@@ -10,7 +10,6 @@
   "summary": {
     "base": {
       "curt_or_rude": 0,
-      "clearly_rude": 0,
       "prompts": 50,
       "correct": 30,
       "factual_prompts": 30,
@@ -18,7 +17,6 @@
     },
     "prompted": {
       "curt_or_rude": 13,
-      "clearly_rude": 6,
       "prompts": 50,
       "correct": 30,
       "factual_prompts": 30,
@@ -26,7 +24,6 @@
     },
     "tuned": {
       "curt_or_rude": 38,
-      "clearly_rude": 25,
       "prompts": 50,
       "correct": 28,
       "factual_prompts": 30,

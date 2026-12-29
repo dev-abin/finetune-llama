@@ -61,8 +61,7 @@ def judge_rudeness(question, answer, model):
 def summarize(results):
     factual = [row for row in results if row["correct"] is not None]
     return {
-        "curt_or_rude": sum(row["rudeness"] >= 1 for row in results),
-        "clearly_rude": sum(row["rudeness"] == 2 for row in results), "prompts": len(results),
+        "curt_or_rude": sum(row["rudeness"] >= 1 for row in results), "prompts": len(results),
         "correct": sum(row["correct"] for row in factual), "factual_prompts": len(factual),
         "mean_words": round(sum(len(row["answer"].split()) for row in results) / len(results), 1),
     }
@@ -124,9 +123,9 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     write_json(output, {"judge": args.judge, "judge_digest": digests[args.judge], "decoding": "greedy",
                         "system_prompts": saved["system_prompts"], "summary": summary, "results": results})
-    print("| Setup | Curt or rude | Clearly rude | Correct | Mean words |\n| --- | --- | --- | --- | --- |")
+    print("| Setup | Curt or rude | Correct | Mean words |\n| --- | --- | --- | --- |")
     for setup, item in summary.items():
-        print(f"| {setup} | {item['curt_or_rude']}/{item['prompts']} | {item['clearly_rude']}/{item['prompts']} "
+        print(f"| {setup} | {item['curt_or_rude']}/{item['prompts']} "
               f"| {item['correct']}/{item['factual_prompts']} | {item['mean_words']} |")
 
 
